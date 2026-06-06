@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Tribute Page - Dr. APJ Abdul Kalam</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#F8FAFC;
+      color:#0F172A;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:80px 10%;
+      gap:80px;
+      flex-wrap:wrap;
+      position:relative;
+      background:linear-gradient(to bottom,#ffffff,#EFF6FF);
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:400px;
+      height:400px;
+      background:#60A5FA;
+      filter:blur(180px);
+      opacity:0.2;
+      top:0;
+      right:0;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+      z-index:1;
+    }
+
+    .hero-text h1{
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:20px;
+      background:linear-gradient(to right,#0F172A,#2563EB,#0EA5E9);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-text h3{
+      color:#2563EB;
+      font-size:28px;
+      margin-bottom:25px;
+      font-weight:500;
+    }
+
+    .hero-text p{
+      color:#475569;
+      font-size:18px;
+      line-height:1.9;
+      margin-bottom:35px;
+      max-width:650px;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:14px 35px;
+      background:linear-gradient(to right,#2563EB,#0EA5E9);
+      border-radius:50px;
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(37,99,235,0.3);
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 30px rgba(37,99,235,0.5);
+    }
+
+    .hero-image{
+      flex:1;
+      text-align:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-image img{
+      width:360px;
+      border-radius:30px;
+      border:5px solid white;
+      box-shadow:
+      0 10px 40px rgba(0,0,0,0.15),
+      0 0 40px rgba(37,99,235,0.2);
+      transition:0.5s;
+    }
+
+    .hero-image img:hover{
+      transform:scale(1.03);
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:48px;
+      margin-bottom:60px;
+      color:#0F172A;
+      position:relative;
+    }
+
+    .section-title::after{
+      content:'';
+      width:120px;
+      height:4px;
+      background:#2563EB;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-15px;
+      border-radius:20px;
+    }
+
+    /* ABOUT */
+
+    .about-box{
+      background:white;
+      padding:50px;
+      border-radius:30px;
+      border:1px solid #E2E8F0;
+      box-shadow:0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    .about-box p{
+      font-size:18px;
+      color:#334155;
+      line-height:2;
+      margin-bottom:20px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.4s;
+      border:1px solid #E2E8F0;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 25px rgba(37,99,235,0.2);
+    }
+
+    .card h2{
+      color:#2563EB;
+      margin-bottom:18px;
+      font-size:28px;
+    }
+
+    .card p{
+      color:#475569;
+      line-height:1.8;
+      font-size:16px;
+    }
+
+    /* QUOTE */
+
+    .quote{
+      text-align:center;
+      padding:120px 10%;
+    }
+
+    .quote-box{
+      background:white;
+      padding:60px;
+      border-radius:30px;
+      border:1px solid #E2E8F0;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .quote h1{
+      font-size:42px;
+      line-height:1.7;
+      color:#0F172A;
+      font-style:italic;
+      margin-bottom:20px;
+    }
+
+    .quote h3{
+      color:#2563EB;
+      font-weight:500;
+      letter-spacing:1px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#E2E8F0;
+      padding:35px;
+      text-align:center;
+      color:#334155;
+      border-top:1px solid #CBD5E1;
+    }
+
+    footer span{
+      color:#2563EB;
+      font-weight:600;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:52px;
+      }
+
+      .hero-image img{
+        width:300px;
+      }
+
+      .section-title{
+        font-size:38px;
+      }
+
+      .quote h1{
+        font-size:30px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>Dr. A. P. J. Abdul Kalam</h1>
+
+      <h3>Missile Man of India & People's President</h3>
+
+      <p>
+        Dr. APJ Abdul Kalam was one of India's most respected scientists,
+        teachers, and leaders. His vision, simplicity, and dedication inspired
+        millions of students and citizens across the country.
+      </p>
+
+      <a href="#about" class="hero-btn">Explore More</a>
+
+    </div>
+
+    <div class="hero-image">
+
+      <!-- ADD YOUR IMAGE NAME HERE -->
+
+      <img src="1520058468191(2).jpeg" alt="APJ Abdul Kalam">
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT SECTION -->
+
+  <section id="about">
+
+    <h1 class="section-title">About Him</h1>
+
+    <div class="about-box">
+
+      <p>
+        Dr. APJ Abdul Kalam served as the 11th President of India and played a
+        significant role in India's missile and nuclear programs. He worked with
+        ISRO and DRDO and became known as the “Missile Man of India”.
+      </p>
+
+      <p>
+        Beyond science and leadership, he was admired for his humility,
+        discipline, and love for students. His speeches and books continue to
+        inspire young minds to dream big and work hard for the nation.
+      </p>
+
+      <p>
+        His famous belief was that dreams are not what you see in sleep,
+        but dreams are those that do not let you sleep.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+
+  <section>
+
+    <h1 class="section-title">Achievements</h1>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h2>Bharat Ratna</h2>
+
+        <p>
+          Received India's highest civilian award for his outstanding
+          contribution to science and society.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Scientist</h2>
+
+        <p>
+          Contributed greatly to India's missile technology and space research
+          programs through ISRO and DRDO.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>President</h2>
+
+        <p>
+          Served as the 11th President of India and became one of the most
+          loved Presidents in history.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Inspiration</h2>
+
+        <p>
+          Inspired millions of students through motivational speeches,
+          books, and life lessons.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- QUOTE SECTION -->
+
+  <section class="quote">
+
+    <div class="quote-box">
+
+      <h1>
+        “Dream, Dream, Dream. Dreams transform into thoughts and thoughts result in action.”
+      </h1>
+
+      <h3>— Dr. A. P. J. Abdul Kalam</h3>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    Created with admiration and respect for
+    <span>Dr. A. P. J. Abdul Kalam</span>
+
+  </footer>
+
+</body>
+</html>
